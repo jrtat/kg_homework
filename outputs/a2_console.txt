@@ -1,0 +1,55 @@
+=== 作业二：《祝福》知识图谱推理实验 ===
+基础事实：人物 12，事件 18，地点 7，物件 10，身份 10，阶段 6；直接先后 17，直接因果 8
+规则：
+  R1a: before(X, Y) :- precedes(X, Y)
+  R1b: before(X, Y) :- causes(X, Y)
+  R1c: before(X, Z) :- before(X, Y), precedes(Y, Z)
+  R1d: before(X, Z) :- before(X, Y), causes(Y, Z)
+  R2a: causes_closure(X, Y) :- causes(X, Y)
+  R2b: causes_closure(X, Z) :- causes_closure(X, Y), causes(Y, Z)
+  R3a: involved_in_chain(X, E2) :- participates(X, E1), causes(E1, E2)
+  R3b: involved_in_chain(X, E3) :- involved_in_chain(X, E2), causes(E2, E3)
+  R4a: mother_in_law(M, W) :- parent(M, H), spouse(H, W), female(M)
+  R4b: father_in_law(F, W) :- parent(F, H), spouse(H, W), male(F)
+  R5: visited(X, P) :- participates(X, E), occurs_at(E, P)
+迭代过程：
+  [S0 正规则闭包] 第 1 轮：R1a+17，R1b+8，R2a+8，R3a+18，R4a+1，R5+20；本轮新增 65 条
+  [S0 正规则闭包] 第 2 轮：R1c+16，R1d+8，R2b+3，R3b+4；本轮新增 24 条
+  [S0 正规则闭包] 第 3 轮：R1c+14，R1d+8，R2b+1，R3b+1；本轮新增 17 条
+  [S0 正规则闭包] 第 4 轮：R1c+12，R1d+6；本轮新增 13 条
+  [S0 正规则闭包] 第 5 轮：R1c+10，R1d+7；本轮新增 11 条
+  [S0 正规则闭包] 第 6 轮：R1c+9，R1d+7；本轮新增 10 条
+  [S0 正规则闭包] 第 7 轮：R1c+8，R1d+5；本轮新增 8 条
+  [S0 正规则闭包] 第 8 轮：R1c+7，R1d+4；本轮新增 7 条
+  [S0 正规则闭包] 第 9 轮：R1c+5，R1d+3；本轮新增 5 条
+  [S0 正规则闭包] 第 10 轮：R1c+4，R1d+3；本轮新增 4 条
+  [S0 正规则闭包] 第 11 轮：R1c+3，R1d+2；本轮新增 3 条
+  [S0 正规则闭包] 第 12 轮：R1c+2，R1d+1；本轮新增 2 条
+  [S0 正规则闭包] 第 13 轮：R1c+1；本轮新增 1 条
+  [S0 正规则闭包] 第 14 轮：无新增；本轮新增 0 条
+派生关系：BEFORE 114 条，CAUSES_CLOSURE 12 条，INVOLVED_IN_CHAIN 23 条，MOTHER_IN_LAW 1 条，FATHER_IN_LAW 0 条，VISITED 20 条
+Neo4j 写回计数：{'BEFORE': 114, 'CAUSES_CLOSURE': 12, 'INVOLVED_IN_CHAIN': 23, 'MOTHER_IN_LAW': 1, 'FATHER_IN_LAW': 0, 'VISITED': 20}
+样例：时间闭包
+  E01 我回到鲁镇 → E05 鲁镇祝福仪式
+  E06 祥林嫂初到鲁镇做工 → E04 祥林嫂死亡
+  E11 阿毛被狼吃 → E04 祥林嫂死亡
+样例：因果闭包
+  E07 祥林嫂被婆婆抓走 → E09 祥林嫂撞香案
+  E11 阿毛被狼吃 → E13 祥林嫂反复讲阿毛故事
+  E16 祥林嫂祭祀时被排斥 → E04 祥林嫂死亡
+样例：人物卷入因果链
+  祥林嫂 → E04 祥林嫂死亡
+  祥林嫂 → E08 祥林嫂被卖改嫁贺老六
+  祥林嫂 → E09 祥林嫂撞香案
+  祥林嫂 → E15 祥林嫂捐门槛
+  祥林嫂 → E17 祥林嫂被鲁家辞退
+  祥林嫂 → E18 祥林嫂沦为乞丐
+样例：婆媳关系
+  婆婆 → 祥林嫂
+样例：祥林嫂到访地点
+  祥林嫂 → 鲁镇
+  祥林嫂 → 鲁四老爷家
+  祥林嫂 → 贺家墺
+  祥林嫂 → 土地庙
+  祥林嫂 → 河边
+结果已写入：C:\JRTAT\Application\DSH\workspace\knowledge_graph\kg_homework\outputs\a2_reasoning_results.json

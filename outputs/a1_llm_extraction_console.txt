@@ -1,0 +1,5 @@
+输入原文：10152 字符，109 段
+GraphRAG 运行完成： run_id='c265afc8-729c-46f9-8031-8f6ee3be2ace' result={'writer': {'status': 'SUCCESS', 'metadata': {'statistics': {'node_count': 120, 'relationship_count': 267}}}}
+原始抽取：节点 120 个，关系 267 条
+节点标签： {'Document': 1, 'Chunk': 3, 'Character': 30, 'Role': 13, 'Place': 13, 'Object': 25, 'Event': 22, 'Stage': 13}
+关系类型： {'FROM_DOCUMENT': 3, 'NEXT_CHUNK': 2, 'PARENT_OF': 2, 'SPOUSE_OF': 3, 'HAS_ROLE': 13, 'PARTICIPATES_IN': 30, 'OCCURS_AT': 20, 'INVOLVES_OBJECT': 25, 'BELONGS_TO': 20, 'PRECEDES': 16, 'CAUSES': 11, 'FROM_CHUNK': 116, 'INTRODUCED_BY': 3, 'WORKS_FOR': 3}

@@ -1,0 +1,25 @@
+=== 最终独立校验 ===
+  [PASS] base_counts_match_csv
+  [PASS] evidence_quotes_match_source
+  [PASS] precedes_is_dag
+  [PASS] causes_is_dag
+  [PASS] before_matches_independent_closure
+  [PASS] causes_closure_matches_independent_closure
+  [PASS] involved_matches_independent_rule
+  [PASS] mother_in_law_matches_independent_rule
+  [PASS] father_in_law_matches_independent_rule
+  [PASS] visited_matches_independent_join
+  [PASS] neo4j_before_matches_json
+  [PASS] neo4j_causes_closure_matches_json
+  [PASS] neo4j_involved_matches_json
+  [PASS] neo4j_mother_in_law_matches_json
+  [PASS] neo4j_father_in_law_matches_json
+  [PASS] neo4j_visited_matches_json
+  [PASS] run_node_counts_match
+  [PASS] derived_relationships_have_rule_and_run
+  [PASS] no_self_before
+  [PASS] no_self_causes_closure
+  [PASS] no_self_involved
+期望计数：{"before": 114, "causes_closure": 12, "involved_in_chain": 23, "mother_in_law": 1, "father_in_law": 0, "visited": 20}
+实际计数：{"before": 114, "causes_closure": 12, "involved_in_chain": 23, "mother_in_law": 1, "father_in_law": 0, "visited": 20}
+校验报告已写入：C:\JRTAT\Application\DSH\workspace\knowledge_graph\kg_homework\outputs\verification_report.json

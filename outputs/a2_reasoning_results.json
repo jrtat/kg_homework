@@ -1,0 +1,1393 @@
+{
+  "algorithm": "半朴素前向推理（semi-naive forward chaining）",
+  "runId": "homework2-blessing-demo",
+  "baseFactCounts": {
+    "character": 12,
+    "event": 18,
+    "place": 7,
+    "object": 10,
+    "role": 10,
+    "stage": 6,
+    "parent": 5,
+    "spouse": 3,
+    "works_for": 2,
+    "introduced_by": 2,
+    "has_role": 11,
+    "participates": 38,
+    "occurs_at": 17,
+    "involves": 14,
+    "precedes": 17,
+    "causes": 8,
+    "belongs_to": 18
+  },
+  "rules": [
+    {
+      "name": "R1a",
+      "formula": "before(X, Y) :- precedes(X, Y)",
+      "description": "直接时间先后进入 before"
+    },
+    {
+      "name": "R1b",
+      "formula": "before(X, Y) :- causes(X, Y)",
+      "description": "因果蕴含时间先后"
+    },
+    {
+      "name": "R1c",
+      "formula": "before(X, Z) :- before(X, Y), precedes(Y, Z)",
+      "description": "在已知先后链后再接一条直接先后边"
+    },
+    {
+      "name": "R1d",
+      "formula": "before(X, Z) :- before(X, Y), causes(Y, Z)",
+      "description": "在已知先后链后再接一条因果边"
+    },
+    {
+      "name": "R2a",
+      "formula": "causes_closure(X, Y) :- causes(X, Y)",
+      "description": "直接因果进入因果闭包"
+    },
+    {
+      "name": "R2b",
+      "formula": "causes_closure(X, Z) :- causes_closure(X, Y), causes(Y, Z)",
+      "description": "因果链传递"
+    },
+    {
+      "name": "R3a",
+      "formula": "involved_in_chain(X, E2) :- participates(X, E1), causes(E1, E2)",
+      "description": "人物参与上游事件，上游事件导致下游事件"
+    },
+    {
+      "name": "R3b",
+      "formula": "involved_in_chain(X, E3) :- involved_in_chain(X, E2), causes(E2, E3)",
+      "description": "沿因果链继续传播人物关联"
+    },
+    {
+      "name": "R4a",
+      "formula": "mother_in_law(M, W) :- parent(M, H), spouse(H, W), female(M)",
+      "description": "丈夫的母亲是妻子的婆婆"
+    },
+    {
+      "name": "R4b",
+      "formula": "father_in_law(F, W) :- parent(F, H), spouse(H, W), male(F)",
+      "description": "丈夫的父亲是妻子的公公"
+    },
+    {
+      "name": "R5",
+      "formula": "visited(X, P) :- participates(X, E), occurs_at(E, P)",
+      "description": "人物参与的事件发生地，推断人物到访过该地"
+    }
+  ],
+  "iterationLog": [
+    {
+      "stratum": "S0 正规则闭包",
+      "iteration": 1,
+      "ruleNewFacts": {
+        "R1a": 17,
+        "R1b": 8,
+        "R1c": 0,
+        "R1d": 0,
+        "R2a": 8,
+        "R2b": 0,
+        "R3a": 18,
+        "R3b": 0,
+        "R4a": 1,
+        "R4b": 0,
+        "R5": 20
+      },
+      "newFacts": 65
+    },
+    {
+      "stratum": "S0 正规则闭包",
+      "iteration": 2,
+      "ruleNewFacts": {
+        "R1a": 0,
+        "R1b": 0,
+        "R1c": 16,
+        "R1d": 8,
+        "R2a": 0,
+        "R2b": 3,
+        "R3a": 0,
+        "R3b": 4,
+        "R4a": 0,
+        "R4b": 0,
+        "R5": 0
+      },
+      "newFacts": 24
+    },
+    {
+      "stratum": "S0 正规则闭包",
+      "iteration": 3,
+      "ruleNewFacts": {
+        "R1a": 0,
+        "R1b": 0,
+        "R1c": 14,
+        "R1d": 8,
+        "R2a": 0,
+        "R2b": 1,
+        "R3a": 0,
+        "R3b": 1,
+        "R4a": 0,
+        "R4b": 0,
+        "R5": 0
+      },
+      "newFacts": 17
+    },
+    {
+      "stratum": "S0 正规则闭包",
+      "iteration": 4,
+      "ruleNewFacts": {
+        "R1a": 0,
+        "R1b": 0,
+        "R1c": 12,
+        "R1d": 6,
+        "R2a": 0,
+        "R2b": 0,
+        "R3a": 0,
+        "R3b": 0,
+        "R4a": 0,
+        "R4b": 0,
+        "R5": 0
+      },
+      "newFacts": 13
+    },
+    {
+      "stratum": "S0 正规则闭包",
+      "iteration": 5,
+      "ruleNewFacts": {
+        "R1a": 0,
+        "R1b": 0,
+        "R1c": 10,
+        "R1d": 7,
+        "R2a": 0,
+        "R2b": 0,
+        "R3a": 0,
+        "R3b": 0,
+        "R4a": 0,
+        "R4b": 0,
+        "R5": 0
+      },
+      "newFacts": 11
+    },
+    {
+      "stratum": "S0 正规则闭包",
+      "iteration": 6,
+      "ruleNewFacts": {
+        "R1a": 0,
+        "R1b": 0,
+        "R1c": 9,
+        "R1d": 7,
+        "R2a": 0,
+        "R2b": 0,
+        "R3a": 0,
+        "R3b": 0,
+        "R4a": 0,
+        "R4b": 0,
+        "R5": 0
+      },
+      "newFacts": 10
+    },
+    {
+      "stratum": "S0 正规则闭包",
+      "iteration": 7,
+      "ruleNewFacts": {
+        "R1a": 0,
+        "R1b": 0,
+        "R1c": 8,
+        "R1d": 5,
+        "R2a": 0,
+        "R2b": 0,
+        "R3a": 0,
+        "R3b": 0,
+        "R4a": 0,
+        "R4b": 0,
+        "R5": 0
+      },
+      "newFacts": 8
+    },
+    {
+      "stratum": "S0 正规则闭包",
+      "iteration": 8,
+      "ruleNewFacts": {
+        "R1a": 0,
+        "R1b": 0,
+        "R1c": 7,
+        "R1d": 4,
+        "R2a": 0,
+        "R2b": 0,
+        "R3a": 0,
+        "R3b": 0,
+        "R4a": 0,
+        "R4b": 0,
+        "R5": 0
+      },
+      "newFacts": 7
+    },
+    {
+      "stratum": "S0 正规则闭包",
+      "iteration": 9,
+      "ruleNewFacts": {
+        "R1a": 0,
+        "R1b": 0,
+        "R1c": 5,
+        "R1d": 3,
+        "R2a": 0,
+        "R2b": 0,
+        "R3a": 0,
+        "R3b": 0,
+        "R4a": 0,
+        "R4b": 0,
+        "R5": 0
+      },
+      "newFacts": 5
+    },
+    {
+      "stratum": "S0 正规则闭包",
+      "iteration": 10,
+      "ruleNewFacts": {
+        "R1a": 0,
+        "R1b": 0,
+        "R1c": 4,
+        "R1d": 3,
+        "R2a": 0,
+        "R2b": 0,
+        "R3a": 0,
+        "R3b": 0,
+        "R4a": 0,
+        "R4b": 0,
+        "R5": 0
+      },
+      "newFacts": 4
+    },
+    {
+      "stratum": "S0 正规则闭包",
+      "iteration": 11,
+      "ruleNewFacts": {
+        "R1a": 0,
+        "R1b": 0,
+        "R1c": 3,
+        "R1d": 2,
+        "R2a": 0,
+        "R2b": 0,
+        "R3a": 0,
+        "R3b": 0,
+        "R4a": 0,
+        "R4b": 0,
+        "R5": 0
+      },
+      "newFacts": 3
+    },
+    {
+      "stratum": "S0 正规则闭包",
+      "iteration": 12,
+      "ruleNewFacts": {
+        "R1a": 0,
+        "R1b": 0,
+        "R1c": 2,
+        "R1d": 1,
+        "R2a": 0,
+        "R2b": 0,
+        "R3a": 0,
+        "R3b": 0,
+        "R4a": 0,
+        "R4b": 0,
+        "R5": 0
+      },
+      "newFacts": 2
+    },
+    {
+      "stratum": "S0 正规则闭包",
+      "iteration": 13,
+      "ruleNewFacts": {
+        "R1a": 0,
+        "R1b": 0,
+        "R1c": 1,
+        "R1d": 0,
+        "R2a": 0,
+        "R2b": 0,
+        "R3a": 0,
+        "R3b": 0,
+        "R4a": 0,
+        "R4b": 0,
+        "R5": 0
+      },
+      "newFacts": 1
+    },
+    {
+      "stratum": "S0 正规则闭包",
+      "iteration": 14,
+      "ruleNewFacts": {
+        "R1a": 0,
+        "R1b": 0,
+        "R1c": 0,
+        "R1d": 0,
+        "R2a": 0,
+        "R2b": 0,
+        "R3a": 0,
+        "R3b": 0,
+        "R4a": 0,
+        "R4b": 0,
+        "R5": 0
+      },
+      "newFacts": 0
+    }
+  ],
+  "ruleStats": {
+    "R1a": 17,
+    "R1b": 8,
+    "R2a": 8,
+    "R3a": 18,
+    "R4a": 1,
+    "R5": 20,
+    "R1c": 91,
+    "R1d": 54,
+    "R2b": 4,
+    "R3b": 5
+  },
+  "derivedCounts": {
+    "before": 114,
+    "causes_closure": 12,
+    "involved_in_chain": 23,
+    "mother_in_law": 1,
+    "father_in_law": 0,
+    "visited": 20
+  },
+  "neo4jCounts": {
+    "BEFORE": 114,
+    "CAUSES_CLOSURE": 12,
+    "INVOLVED_IN_CHAIN": 23,
+    "MOTHER_IN_LAW": 1,
+    "FATHER_IN_LAW": 0,
+    "VISITED": 20
+  },
+  "before": [
+    {
+      "earlier": "E01",
+      "earlierName": "我回到鲁镇",
+      "later": "E02",
+      "laterName": "我河边遇见祥林嫂"
+    },
+    {
+      "earlier": "E01",
+      "earlierName": "我回到鲁镇",
+      "later": "E03",
+      "laterName": "祥林嫂询问魂灵有无"
+    },
+    {
+      "earlier": "E01",
+      "earlierName": "我回到鲁镇",
+      "later": "E04",
+      "laterName": "祥林嫂死亡"
+    },
+    {
+      "earlier": "E01",
+      "earlierName": "我回到鲁镇",
+      "later": "E05",
+      "laterName": "鲁镇祝福仪式"
+    },
+    {
+      "earlier": "E02",
+      "earlierName": "我河边遇见祥林嫂",
+      "later": "E03",
+      "laterName": "祥林嫂询问魂灵有无"
+    },
+    {
+      "earlier": "E02",
+      "earlierName": "我河边遇见祥林嫂",
+      "later": "E04",
+      "laterName": "祥林嫂死亡"
+    },
+    {
+      "earlier": "E02",
+      "earlierName": "我河边遇见祥林嫂",
+      "later": "E05",
+      "laterName": "鲁镇祝福仪式"
+    },
+    {
+      "earlier": "E03",
+      "earlierName": "祥林嫂询问魂灵有无",
+      "later": "E04",
+      "laterName": "祥林嫂死亡"
+    },
+    {
+      "earlier": "E03",
+      "earlierName": "祥林嫂询问魂灵有无",
+      "later": "E05",
+      "laterName": "鲁镇祝福仪式"
+    },
+    {
+      "earlier": "E04",
+      "earlierName": "祥林嫂死亡",
+      "later": "E05",
+      "laterName": "鲁镇祝福仪式"
+    },
+    {
+      "earlier": "E06",
+      "earlierName": "祥林嫂初到鲁镇做工",
+      "later": "E04",
+      "laterName": "祥林嫂死亡"
+    },
+    {
+      "earlier": "E06",
+      "earlierName": "祥林嫂初到鲁镇做工",
+      "later": "E05",
+      "laterName": "鲁镇祝福仪式"
+    },
+    {
+      "earlier": "E06",
+      "earlierName": "祥林嫂初到鲁镇做工",
+      "later": "E07",
+      "laterName": "祥林嫂被婆婆抓走"
+    },
+    {
+      "earlier": "E06",
+      "earlierName": "祥林嫂初到鲁镇做工",
+      "later": "E08",
+      "laterName": "祥林嫂被卖改嫁贺老六"
+    },
+    {
+      "earlier": "E06",
+      "earlierName": "祥林嫂初到鲁镇做工",
+      "later": "E09",
+      "laterName": "祥林嫂撞香案"
+    },
+    {
+      "earlier": "E06",
+      "earlierName": "祥林嫂初到鲁镇做工",
+      "later": "E10",
+      "laterName": "贺老六病死"
+    },
+    {
+      "earlier": "E06",
+      "earlierName": "祥林嫂初到鲁镇做工",
+      "later": "E11",
+      "laterName": "阿毛被狼吃"
+    },
+    {
+      "earlier": "E06",
+      "earlierName": "祥林嫂初到鲁镇做工",
+      "later": "E12",
+      "laterName": "祥林嫂再到鲁镇做工"
+    },
+    {
+      "earlier": "E06",
+      "earlierName": "祥林嫂初到鲁镇做工",
+      "later": "E13",
+      "laterName": "祥林嫂反复讲阿毛故事"
+    },
+    {
+      "earlier": "E06",
+      "earlierName": "祥林嫂初到鲁镇做工",
+      "later": "E14",
+      "laterName": "柳妈劝捐门槛"
+    },
+    {
+      "earlier": "E06",
+      "earlierName": "祥林嫂初到鲁镇做工",
+      "later": "E15",
+      "laterName": "祥林嫂捐门槛"
+    },
+    {
+      "earlier": "E06",
+      "earlierName": "祥林嫂初到鲁镇做工",
+      "later": "E16",
+      "laterName": "祥林嫂祭祀时被排斥"
+    },
+    {
+      "earlier": "E06",
+      "earlierName": "祥林嫂初到鲁镇做工",
+      "later": "E17",
+      "laterName": "祥林嫂被鲁家辞退"
+    },
+    {
+      "earlier": "E06",
+      "earlierName": "祥林嫂初到鲁镇做工",
+      "later": "E18",
+      "laterName": "祥林嫂沦为乞丐"
+    },
+    {
+      "earlier": "E07",
+      "earlierName": "祥林嫂被婆婆抓走",
+      "later": "E04",
+      "laterName": "祥林嫂死亡"
+    },
+    {
+      "earlier": "E07",
+      "earlierName": "祥林嫂被婆婆抓走",
+      "later": "E05",
+      "laterName": "鲁镇祝福仪式"
+    },
+    {
+      "earlier": "E07",
+      "earlierName": "祥林嫂被婆婆抓走",
+      "later": "E08",
+      "laterName": "祥林嫂被卖改嫁贺老六"
+    },
+    {
+      "earlier": "E07",
+      "earlierName": "祥林嫂被婆婆抓走",
+      "later": "E09",
+      "laterName": "祥林嫂撞香案"
+    },
+    {
+      "earlier": "E07",
+      "earlierName": "祥林嫂被婆婆抓走",
+      "later": "E10",
+      "laterName": "贺老六病死"
+    },
+    {
+      "earlier": "E07",
+      "earlierName": "祥林嫂被婆婆抓走",
+      "later": "E11",
+      "laterName": "阿毛被狼吃"
+    },
+    {
+      "earlier": "E07",
+      "earlierName": "祥林嫂被婆婆抓走",
+      "later": "E12",
+      "laterName": "祥林嫂再到鲁镇做工"
+    },
+    {
+      "earlier": "E07",
+      "earlierName": "祥林嫂被婆婆抓走",
+      "later": "E13",
+      "laterName": "祥林嫂反复讲阿毛故事"
+    },
+    {
+      "earlier": "E07",
+      "earlierName": "祥林嫂被婆婆抓走",
+      "later": "E14",
+      "laterName": "柳妈劝捐门槛"
+    },
+    {
+      "earlier": "E07",
+      "earlierName": "祥林嫂被婆婆抓走",
+      "later": "E15",
+      "laterName": "祥林嫂捐门槛"
+    },
+    {
+      "earlier": "E07",
+      "earlierName": "祥林嫂被婆婆抓走",
+      "later": "E16",
+      "laterName": "祥林嫂祭祀时被排斥"
+    },
+    {
+      "earlier": "E07",
+      "earlierName": "祥林嫂被婆婆抓走",
+      "later": "E17",
+      "laterName": "祥林嫂被鲁家辞退"
+    },
+    {
+      "earlier": "E07",
+      "earlierName": "祥林嫂被婆婆抓走",
+      "later": "E18",
+      "laterName": "祥林嫂沦为乞丐"
+    },
+    {
+      "earlier": "E08",
+      "earlierName": "祥林嫂被卖改嫁贺老六",
+      "later": "E04",
+      "laterName": "祥林嫂死亡"
+    },
+    {
+      "earlier": "E08",
+      "earlierName": "祥林嫂被卖改嫁贺老六",
+      "later": "E05",
+      "laterName": "鲁镇祝福仪式"
+    },
+    {
+      "earlier": "E08",
+      "earlierName": "祥林嫂被卖改嫁贺老六",
+      "later": "E09",
+      "laterName": "祥林嫂撞香案"
+    },
+    {
+      "earlier": "E08",
+      "earlierName": "祥林嫂被卖改嫁贺老六",
+      "later": "E10",
+      "laterName": "贺老六病死"
+    },
+    {
+      "earlier": "E08",
+      "earlierName": "祥林嫂被卖改嫁贺老六",
+      "later": "E11",
+      "laterName": "阿毛被狼吃"
+    },
+    {
+      "earlier": "E08",
+      "earlierName": "祥林嫂被卖改嫁贺老六",
+      "later": "E12",
+      "laterName": "祥林嫂再到鲁镇做工"
+    },
+    {
+      "earlier": "E08",
+      "earlierName": "祥林嫂被卖改嫁贺老六",
+      "later": "E13",
+      "laterName": "祥林嫂反复讲阿毛故事"
+    },
+    {
+      "earlier": "E08",
+      "earlierName": "祥林嫂被卖改嫁贺老六",
+      "later": "E14",
+      "laterName": "柳妈劝捐门槛"
+    },
+    {
+      "earlier": "E08",
+      "earlierName": "祥林嫂被卖改嫁贺老六",
+      "later": "E15",
+      "laterName": "祥林嫂捐门槛"
+    },
+    {
+      "earlier": "E08",
+      "earlierName": "祥林嫂被卖改嫁贺老六",
+      "later": "E16",
+      "laterName": "祥林嫂祭祀时被排斥"
+    },
+    {
+      "earlier": "E08",
+      "earlierName": "祥林嫂被卖改嫁贺老六",
+      "later": "E17",
+      "laterName": "祥林嫂被鲁家辞退"
+    },
+    {
+      "earlier": "E08",
+      "earlierName": "祥林嫂被卖改嫁贺老六",
+      "later": "E18",
+      "laterName": "祥林嫂沦为乞丐"
+    },
+    {
+      "earlier": "E09",
+      "earlierName": "祥林嫂撞香案",
+      "later": "E04",
+      "laterName": "祥林嫂死亡"
+    },
+    {
+      "earlier": "E09",
+      "earlierName": "祥林嫂撞香案",
+      "later": "E05",
+      "laterName": "鲁镇祝福仪式"
+    },
+    {
+      "earlier": "E09",
+      "earlierName": "祥林嫂撞香案",
+      "later": "E10",
+      "laterName": "贺老六病死"
+    },
+    {
+      "earlier": "E09",
+      "earlierName": "祥林嫂撞香案",
+      "later": "E11",
+      "laterName": "阿毛被狼吃"
+    },
+    {
+      "earlier": "E09",
+      "earlierName": "祥林嫂撞香案",
+      "later": "E12",
+      "laterName": "祥林嫂再到鲁镇做工"
+    },
+    {
+      "earlier": "E09",
+      "earlierName": "祥林嫂撞香案",
+      "later": "E13",
+      "laterName": "祥林嫂反复讲阿毛故事"
+    },
+    {
+      "earlier": "E09",
+      "earlierName": "祥林嫂撞香案",
+      "later": "E14",
+      "laterName": "柳妈劝捐门槛"
+    },
+    {
+      "earlier": "E09",
+      "earlierName": "祥林嫂撞香案",
+      "later": "E15",
+      "laterName": "祥林嫂捐门槛"
+    },
+    {
+      "earlier": "E09",
+      "earlierName": "祥林嫂撞香案",
+      "later": "E16",
+      "laterName": "祥林嫂祭祀时被排斥"
+    },
+    {
+      "earlier": "E09",
+      "earlierName": "祥林嫂撞香案",
+      "later": "E17",
+      "laterName": "祥林嫂被鲁家辞退"
+    },
+    {
+      "earlier": "E09",
+      "earlierName": "祥林嫂撞香案",
+      "later": "E18",
+      "laterName": "祥林嫂沦为乞丐"
+    },
+    {
+      "earlier": "E10",
+      "earlierName": "贺老六病死",
+      "later": "E04",
+      "laterName": "祥林嫂死亡"
+    },
+    {
+      "earlier": "E10",
+      "earlierName": "贺老六病死",
+      "later": "E05",
+      "laterName": "鲁镇祝福仪式"
+    },
+    {
+      "earlier": "E10",
+      "earlierName": "贺老六病死",
+      "later": "E11",
+      "laterName": "阿毛被狼吃"
+    },
+    {
+      "earlier": "E10",
+      "earlierName": "贺老六病死",
+      "later": "E12",
+      "laterName": "祥林嫂再到鲁镇做工"
+    },
+    {
+      "earlier": "E10",
+      "earlierName": "贺老六病死",
+      "later": "E13",
+      "laterName": "祥林嫂反复讲阿毛故事"
+    },
+    {
+      "earlier": "E10",
+      "earlierName": "贺老六病死",
+      "later": "E14",
+      "laterName": "柳妈劝捐门槛"
+    },
+    {
+      "earlier": "E10",
+      "earlierName": "贺老六病死",
+      "later": "E15",
+      "laterName": "祥林嫂捐门槛"
+    },
+    {
+      "earlier": "E10",
+      "earlierName": "贺老六病死",
+      "later": "E16",
+      "laterName": "祥林嫂祭祀时被排斥"
+    },
+    {
+      "earlier": "E10",
+      "earlierName": "贺老六病死",
+      "later": "E17",
+      "laterName": "祥林嫂被鲁家辞退"
+    },
+    {
+      "earlier": "E10",
+      "earlierName": "贺老六病死",
+      "later": "E18",
+      "laterName": "祥林嫂沦为乞丐"
+    },
+    {
+      "earlier": "E11",
+      "earlierName": "阿毛被狼吃",
+      "later": "E04",
+      "laterName": "祥林嫂死亡"
+    },
+    {
+      "earlier": "E11",
+      "earlierName": "阿毛被狼吃",
+      "later": "E05",
+      "laterName": "鲁镇祝福仪式"
+    },
+    {
+      "earlier": "E11",
+      "earlierName": "阿毛被狼吃",
+      "later": "E12",
+      "laterName": "祥林嫂再到鲁镇做工"
+    },
+    {
+      "earlier": "E11",
+      "earlierName": "阿毛被狼吃",
+      "later": "E13",
+      "laterName": "祥林嫂反复讲阿毛故事"
+    },
+    {
+      "earlier": "E11",
+      "earlierName": "阿毛被狼吃",
+      "later": "E14",
+      "laterName": "柳妈劝捐门槛"
+    },
+    {
+      "earlier": "E11",
+      "earlierName": "阿毛被狼吃",
+      "later": "E15",
+      "laterName": "祥林嫂捐门槛"
+    },
+    {
+      "earlier": "E11",
+      "earlierName": "阿毛被狼吃",
+      "later": "E16",
+      "laterName": "祥林嫂祭祀时被排斥"
+    },
+    {
+      "earlier": "E11",
+      "earlierName": "阿毛被狼吃",
+      "later": "E17",
+      "laterName": "祥林嫂被鲁家辞退"
+    },
+    {
+      "earlier": "E11",
+      "earlierName": "阿毛被狼吃",
+      "later": "E18",
+      "laterName": "祥林嫂沦为乞丐"
+    },
+    {
+      "earlier": "E12",
+      "earlierName": "祥林嫂再到鲁镇做工",
+      "later": "E04",
+      "laterName": "祥林嫂死亡"
+    },
+    {
+      "earlier": "E12",
+      "earlierName": "祥林嫂再到鲁镇做工",
+      "later": "E05",
+      "laterName": "鲁镇祝福仪式"
+    },
+    {
+      "earlier": "E12",
+      "earlierName": "祥林嫂再到鲁镇做工",
+      "later": "E13",
+      "laterName": "祥林嫂反复讲阿毛故事"
+    },
+    {
+      "earlier": "E12",
+      "earlierName": "祥林嫂再到鲁镇做工",
+      "later": "E14",
+      "laterName": "柳妈劝捐门槛"
+    },
+    {
+      "earlier": "E12",
+      "earlierName": "祥林嫂再到鲁镇做工",
+      "later": "E15",
+      "laterName": "祥林嫂捐门槛"
+    },
+    {
+      "earlier": "E12",
+      "earlierName": "祥林嫂再到鲁镇做工",
+      "later": "E16",
+      "laterName": "祥林嫂祭祀时被排斥"
+    },
+    {
+      "earlier": "E12",
+      "earlierName": "祥林嫂再到鲁镇做工",
+      "later": "E17",
+      "laterName": "祥林嫂被鲁家辞退"
+    },
+    {
+      "earlier": "E12",
+      "earlierName": "祥林嫂再到鲁镇做工",
+      "later": "E18",
+      "laterName": "祥林嫂沦为乞丐"
+    },
+    {
+      "earlier": "E13",
+      "earlierName": "祥林嫂反复讲阿毛故事",
+      "later": "E04",
+      "laterName": "祥林嫂死亡"
+    },
+    {
+      "earlier": "E13",
+      "earlierName": "祥林嫂反复讲阿毛故事",
+      "later": "E05",
+      "laterName": "鲁镇祝福仪式"
+    },
+    {
+      "earlier": "E13",
+      "earlierName": "祥林嫂反复讲阿毛故事",
+      "later": "E14",
+      "laterName": "柳妈劝捐门槛"
+    },
+    {
+      "earlier": "E13",
+      "earlierName": "祥林嫂反复讲阿毛故事",
+      "later": "E15",
+      "laterName": "祥林嫂捐门槛"
+    },
+    {
+      "earlier": "E13",
+      "earlierName": "祥林嫂反复讲阿毛故事",
+      "later": "E16",
+      "laterName": "祥林嫂祭祀时被排斥"
+    },
+    {
+      "earlier": "E13",
+      "earlierName": "祥林嫂反复讲阿毛故事",
+      "later": "E17",
+      "laterName": "祥林嫂被鲁家辞退"
+    },
+    {
+      "earlier": "E13",
+      "earlierName": "祥林嫂反复讲阿毛故事",
+      "later": "E18",
+      "laterName": "祥林嫂沦为乞丐"
+    },
+    {
+      "earlier": "E14",
+      "earlierName": "柳妈劝捐门槛",
+      "later": "E04",
+      "laterName": "祥林嫂死亡"
+    },
+    {
+      "earlier": "E14",
+      "earlierName": "柳妈劝捐门槛",
+      "later": "E05",
+      "laterName": "鲁镇祝福仪式"
+    },
+    {
+      "earlier": "E14",
+      "earlierName": "柳妈劝捐门槛",
+      "later": "E15",
+      "laterName": "祥林嫂捐门槛"
+    },
+    {
+      "earlier": "E14",
+      "earlierName": "柳妈劝捐门槛",
+      "later": "E16",
+      "laterName": "祥林嫂祭祀时被排斥"
+    },
+    {
+      "earlier": "E14",
+      "earlierName": "柳妈劝捐门槛",
+      "later": "E17",
+      "laterName": "祥林嫂被鲁家辞退"
+    },
+    {
+      "earlier": "E14",
+      "earlierName": "柳妈劝捐门槛",
+      "later": "E18",
+      "laterName": "祥林嫂沦为乞丐"
+    },
+    {
+      "earlier": "E15",
+      "earlierName": "祥林嫂捐门槛",
+      "later": "E04",
+      "laterName": "祥林嫂死亡"
+    },
+    {
+      "earlier": "E15",
+      "earlierName": "祥林嫂捐门槛",
+      "later": "E05",
+      "laterName": "鲁镇祝福仪式"
+    },
+    {
+      "earlier": "E15",
+      "earlierName": "祥林嫂捐门槛",
+      "later": "E16",
+      "laterName": "祥林嫂祭祀时被排斥"
+    },
+    {
+      "earlier": "E15",
+      "earlierName": "祥林嫂捐门槛",
+      "later": "E17",
+      "laterName": "祥林嫂被鲁家辞退"
+    },
+    {
+      "earlier": "E15",
+      "earlierName": "祥林嫂捐门槛",
+      "later": "E18",
+      "laterName": "祥林嫂沦为乞丐"
+    },
+    {
+      "earlier": "E16",
+      "earlierName": "祥林嫂祭祀时被排斥",
+      "later": "E04",
+      "laterName": "祥林嫂死亡"
+    },
+    {
+      "earlier": "E16",
+      "earlierName": "祥林嫂祭祀时被排斥",
+      "later": "E05",
+      "laterName": "鲁镇祝福仪式"
+    },
+    {
+      "earlier": "E16",
+      "earlierName": "祥林嫂祭祀时被排斥",
+      "later": "E17",
+      "laterName": "祥林嫂被鲁家辞退"
+    },
+    {
+      "earlier": "E16",
+      "earlierName": "祥林嫂祭祀时被排斥",
+      "later": "E18",
+      "laterName": "祥林嫂沦为乞丐"
+    },
+    {
+      "earlier": "E17",
+      "earlierName": "祥林嫂被鲁家辞退",
+      "later": "E04",
+      "laterName": "祥林嫂死亡"
+    },
+    {
+      "earlier": "E17",
+      "earlierName": "祥林嫂被鲁家辞退",
+      "later": "E05",
+      "laterName": "鲁镇祝福仪式"
+    },
+    {
+      "earlier": "E17",
+      "earlierName": "祥林嫂被鲁家辞退",
+      "later": "E18",
+      "laterName": "祥林嫂沦为乞丐"
+    },
+    {
+      "earlier": "E18",
+      "earlierName": "祥林嫂沦为乞丐",
+      "later": "E04",
+      "laterName": "祥林嫂死亡"
+    },
+    {
+      "earlier": "E18",
+      "earlierName": "祥林嫂沦为乞丐",
+      "later": "E05",
+      "laterName": "鲁镇祝福仪式"
+    }
+  ],
+  "causesClosure": [
+    {
+      "cause": "E07",
+      "causeName": "祥林嫂被婆婆抓走",
+      "effect": "E08",
+      "effectName": "祥林嫂被卖改嫁贺老六"
+    },
+    {
+      "cause": "E07",
+      "causeName": "祥林嫂被婆婆抓走",
+      "effect": "E09",
+      "effectName": "祥林嫂撞香案"
+    },
+    {
+      "cause": "E08",
+      "causeName": "祥林嫂被卖改嫁贺老六",
+      "effect": "E09",
+      "effectName": "祥林嫂撞香案"
+    },
+    {
+      "cause": "E11",
+      "causeName": "阿毛被狼吃",
+      "effect": "E12",
+      "effectName": "祥林嫂再到鲁镇做工"
+    },
+    {
+      "cause": "E11",
+      "causeName": "阿毛被狼吃",
+      "effect": "E13",
+      "effectName": "祥林嫂反复讲阿毛故事"
+    },
+    {
+      "cause": "E14",
+      "causeName": "柳妈劝捐门槛",
+      "effect": "E15",
+      "effectName": "祥林嫂捐门槛"
+    },
+    {
+      "cause": "E16",
+      "causeName": "祥林嫂祭祀时被排斥",
+      "effect": "E04",
+      "effectName": "祥林嫂死亡"
+    },
+    {
+      "cause": "E16",
+      "causeName": "祥林嫂祭祀时被排斥",
+      "effect": "E17",
+      "effectName": "祥林嫂被鲁家辞退"
+    },
+    {
+      "cause": "E16",
+      "causeName": "祥林嫂祭祀时被排斥",
+      "effect": "E18",
+      "effectName": "祥林嫂沦为乞丐"
+    },
+    {
+      "cause": "E17",
+      "causeName": "祥林嫂被鲁家辞退",
+      "effect": "E04",
+      "effectName": "祥林嫂死亡"
+    },
+    {
+      "cause": "E17",
+      "causeName": "祥林嫂被鲁家辞退",
+      "effect": "E18",
+      "effectName": "祥林嫂沦为乞丐"
+    },
+    {
+      "cause": "E18",
+      "causeName": "祥林嫂沦为乞丐",
+      "effect": "E04",
+      "effectName": "祥林嫂死亡"
+    }
+  ],
+  "involvedInChain": [
+    {
+      "character": "C01",
+      "characterName": "祥林嫂",
+      "event": "E04",
+      "eventName": "祥林嫂死亡"
+    },
+    {
+      "character": "C01",
+      "characterName": "祥林嫂",
+      "event": "E08",
+      "eventName": "祥林嫂被卖改嫁贺老六"
+    },
+    {
+      "character": "C01",
+      "characterName": "祥林嫂",
+      "event": "E09",
+      "eventName": "祥林嫂撞香案"
+    },
+    {
+      "character": "C01",
+      "characterName": "祥林嫂",
+      "event": "E15",
+      "eventName": "祥林嫂捐门槛"
+    },
+    {
+      "character": "C01",
+      "characterName": "祥林嫂",
+      "event": "E17",
+      "eventName": "祥林嫂被鲁家辞退"
+    },
+    {
+      "character": "C01",
+      "characterName": "祥林嫂",
+      "event": "E18",
+      "eventName": "祥林嫂沦为乞丐"
+    },
+    {
+      "character": "C02",
+      "characterName": "鲁四老爷",
+      "event": "E04",
+      "eventName": "祥林嫂死亡"
+    },
+    {
+      "character": "C02",
+      "characterName": "鲁四老爷",
+      "event": "E17",
+      "eventName": "祥林嫂被鲁家辞退"
+    },
+    {
+      "character": "C02",
+      "characterName": "鲁四老爷",
+      "event": "E18",
+      "eventName": "祥林嫂沦为乞丐"
+    },
+    {
+      "character": "C03",
+      "characterName": "四婶",
+      "event": "E04",
+      "eventName": "祥林嫂死亡"
+    },
+    {
+      "character": "C03",
+      "characterName": "四婶",
+      "event": "E17",
+      "eventName": "祥林嫂被鲁家辞退"
+    },
+    {
+      "character": "C03",
+      "characterName": "四婶",
+      "event": "E18",
+      "eventName": "祥林嫂沦为乞丐"
+    },
+    {
+      "character": "C04",
+      "characterName": "卫老婆子",
+      "event": "E08",
+      "eventName": "祥林嫂被卖改嫁贺老六"
+    },
+    {
+      "character": "C04",
+      "characterName": "卫老婆子",
+      "event": "E09",
+      "eventName": "祥林嫂撞香案"
+    },
+    {
+      "character": "C05",
+      "characterName": "柳妈",
+      "event": "E15",
+      "eventName": "祥林嫂捐门槛"
+    },
+    {
+      "character": "C06",
+      "characterName": "贺老六",
+      "event": "E09",
+      "eventName": "祥林嫂撞香案"
+    },
+    {
+      "character": "C07",
+      "characterName": "阿毛",
+      "event": "E12",
+      "eventName": "祥林嫂再到鲁镇做工"
+    },
+    {
+      "character": "C07",
+      "characterName": "阿毛",
+      "event": "E13",
+      "eventName": "祥林嫂反复讲阿毛故事"
+    },
+    {
+      "character": "C09",
+      "characterName": "婆婆",
+      "event": "E08",
+      "eventName": "祥林嫂被卖改嫁贺老六"
+    },
+    {
+      "character": "C09",
+      "characterName": "婆婆",
+      "event": "E09",
+      "eventName": "祥林嫂撞香案"
+    },
+    {
+      "character": "C11",
+      "characterName": "阿牛",
+      "event": "E04",
+      "eventName": "祥林嫂死亡"
+    },
+    {
+      "character": "C11",
+      "characterName": "阿牛",
+      "event": "E17",
+      "eventName": "祥林嫂被鲁家辞退"
+    },
+    {
+      "character": "C11",
+      "characterName": "阿牛",
+      "event": "E18",
+      "eventName": "祥林嫂沦为乞丐"
+    }
+  ],
+  "motherInLaw": [
+    {
+      "motherInLaw": "C09",
+      "motherInLawName": "婆婆",
+      "daughterInLaw": "C01",
+      "daughterInLawName": "祥林嫂"
+    }
+  ],
+  "fatherInLaw": [],
+  "visited": [
+    {
+      "character": "C01",
+      "characterName": "祥林嫂",
+      "place": "P01",
+      "placeName": "鲁镇"
+    },
+    {
+      "character": "C01",
+      "characterName": "祥林嫂",
+      "place": "P02",
+      "placeName": "鲁四老爷家"
+    },
+    {
+      "character": "C01",
+      "characterName": "祥林嫂",
+      "place": "P04",
+      "placeName": "贺家墺"
+    },
+    {
+      "character": "C01",
+      "characterName": "祥林嫂",
+      "place": "P05",
+      "placeName": "土地庙"
+    },
+    {
+      "character": "C01",
+      "characterName": "祥林嫂",
+      "place": "P06",
+      "placeName": "河边"
+    },
+    {
+      "character": "C02",
+      "characterName": "鲁四老爷",
+      "place": "P01",
+      "placeName": "鲁镇"
+    },
+    {
+      "character": "C02",
+      "characterName": "鲁四老爷",
+      "place": "P02",
+      "placeName": "鲁四老爷家"
+    },
+    {
+      "character": "C03",
+      "characterName": "四婶",
+      "place": "P01",
+      "placeName": "鲁镇"
+    },
+    {
+      "character": "C03",
+      "characterName": "四婶",
+      "place": "P02",
+      "placeName": "鲁四老爷家"
+    },
+    {
+      "character": "C04",
+      "characterName": "卫老婆子",
+      "place": "P02",
+      "placeName": "鲁四老爷家"
+    },
+    {
+      "character": "C04",
+      "characterName": "卫老婆子",
+      "place": "P06",
+      "placeName": "河边"
+    },
+    {
+      "character": "C05",
+      "characterName": "柳妈",
+      "place": "P02",
+      "placeName": "鲁四老爷家"
+    },
+    {
+      "character": "C06",
+      "characterName": "贺老六",
+      "place": "P04",
+      "placeName": "贺家墺"
+    },
+    {
+      "character": "C07",
+      "characterName": "阿毛",
+      "place": "P07",
+      "placeName": "山坳"
+    },
+    {
+      "character": "C09",
+      "characterName": "婆婆",
+      "place": "P04",
+      "placeName": "贺家墺"
+    },
+    {
+      "character": "C09",
+      "characterName": "婆婆",
+      "place": "P06",
+      "placeName": "河边"
+    },
+    {
+      "character": "C10",
+      "characterName": "我",
+      "place": "P01",
+      "placeName": "鲁镇"
+    },
+    {
+      "character": "C10",
+      "characterName": "我",
+      "place": "P06",
+      "placeName": "河边"
+    },
+    {
+      "character": "C11",
+      "characterName": "阿牛",
+      "place": "P02",
+      "placeName": "鲁四老爷家"
+    },
+    {
+      "character": "C12",
+      "characterName": "庙祝",
+      "place": "P05",
+      "placeName": "土地庙"
+    }
+  ]
+}

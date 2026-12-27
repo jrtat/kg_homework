@@ -1,0 +1,20 @@
+=== 作业一：《祝福》知识图谱构建检查 ===
+Neo4j：Neo4j Kernel 5.26.35（community）
+节点：Character=12，Event=18，Object=10，Place=7，Role=10，Stage=6，合计 63
+关系：BELONGS_TO=18，CAUSES=8，FROM_PLACE=1，HAS_ROLE=11，INTRODUCED_BY=2，INVOLVES_OBJECT=14，OCCURS_AT=17，PARENT_OF=5，PARTICIPATES_IN=38，PRECEDES=17，SPOUSE_OF=3，WORKS_FOR=2，合计 136
+唯一性约束：6 个；孤立节点：0 个
+缺少证据的关系：0 条；缺少证据的节点：0 个
+无阶段事件：0 个；无参与者事件：0 个
+人物身份样例：祥林嫂→寡妇；祥林嫂→女工；祥林嫂→妻子；祥林嫂→母亲；祥林嫂→乞丐；鲁四老爷→雇主
+因果关系：
+  祥林嫂被婆婆抓走 → 祥林嫂被卖改嫁贺老六
+  祥林嫂被卖改嫁贺老六 → 祥林嫂撞香案
+  阿毛被狼吃 → 祥林嫂再到鲁镇做工
+  阿毛被狼吃 → 祥林嫂反复讲阿毛故事
+  柳妈劝捐门槛 → 祥林嫂捐门槛
+  祥林嫂祭祀时被排斥 → 祥林嫂被鲁家辞退
+  祥林嫂被鲁家辞退 → 祥林嫂沦为乞丐
+  祥林嫂沦为乞丐 → 祥林嫂死亡
+阶段事件数：现实线：回乡与重逢=4；初到鲁镇=1；被劫与改嫁=3；丧夫丧子=2；再到鲁镇=5；被逐与死亡=3
+检查结果：{'node_counts_match_csv': True, 'relationship_counts_match_csv': True, 'six_unique_constraints': True, 'no_isolated_nodes': True, 'every_relationship_has_evidence': True, 'every_node_has_evidence': True, 'every_event_has_stage': True, 'every_event_has_participant': True}
+摘要已写入：C:\JRTAT\Application\DSH\workspace\knowledge_graph\kg_homework\outputs\a1_kg_summary.json

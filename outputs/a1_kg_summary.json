@@ -1,0 +1,216 @@
+{
+  "neo4j": {
+    "name": "Neo4j Kernel",
+    "versions": [
+      "5.26.35"
+    ],
+    "edition": "community",
+    "database": "neo4j"
+  },
+  "nodeCounts": {
+    "Character": 12,
+    "Event": 18,
+    "Object": 10,
+    "Place": 7,
+    "Role": 10,
+    "Stage": 6
+  },
+  "relationshipCounts": {
+    "BELONGS_TO": 18,
+    "CAUSES": 8,
+    "FROM_PLACE": 1,
+    "HAS_ROLE": 11,
+    "INTRODUCED_BY": 2,
+    "INVOLVES_OBJECT": 14,
+    "OCCURS_AT": 17,
+    "PARENT_OF": 5,
+    "PARTICIPATES_IN": 38,
+    "PRECEDES": 17,
+    "SPOUSE_OF": 3,
+    "WORKS_FOR": 2
+  },
+  "totalNodes": 63,
+  "totalRelationships": 136,
+  "constraints": [
+    {
+      "name": "character_id",
+      "type": "UNIQUENESS",
+      "labelsOrTypes": [
+        "Character"
+      ],
+      "properties": [
+        "id"
+      ]
+    },
+    {
+      "name": "event_id",
+      "type": "UNIQUENESS",
+      "labelsOrTypes": [
+        "Event"
+      ],
+      "properties": [
+        "id"
+      ]
+    },
+    {
+      "name": "object_id",
+      "type": "UNIQUENESS",
+      "labelsOrTypes": [
+        "Object"
+      ],
+      "properties": [
+        "id"
+      ]
+    },
+    {
+      "name": "place_id",
+      "type": "UNIQUENESS",
+      "labelsOrTypes": [
+        "Place"
+      ],
+      "properties": [
+        "id"
+      ]
+    },
+    {
+      "name": "role_id",
+      "type": "UNIQUENESS",
+      "labelsOrTypes": [
+        "Role"
+      ],
+      "properties": [
+        "id"
+      ]
+    },
+    {
+      "name": "stage_id",
+      "type": "UNIQUENESS",
+      "labelsOrTypes": [
+        "Stage"
+      ],
+      "properties": [
+        "id"
+      ]
+    }
+  ],
+  "checks": {
+    "node_counts_match_csv": true,
+    "relationship_counts_match_csv": true,
+    "six_unique_constraints": true,
+    "no_isolated_nodes": true,
+    "every_relationship_has_evidence": true,
+    "every_node_has_evidence": true,
+    "every_event_has_stage": true,
+    "every_event_has_participant": true
+  },
+  "samples": {
+    "roles": [
+      {
+        "character": "祥林嫂",
+        "role": "寡妇"
+      },
+      {
+        "character": "祥林嫂",
+        "role": "女工"
+      },
+      {
+        "character": "祥林嫂",
+        "role": "妻子"
+      },
+      {
+        "character": "祥林嫂",
+        "role": "母亲"
+      },
+      {
+        "character": "祥林嫂",
+        "role": "乞丐"
+      },
+      {
+        "character": "鲁四老爷",
+        "role": "雇主"
+      },
+      {
+        "character": "四婶",
+        "role": "雇主"
+      },
+      {
+        "character": "卫老婆子",
+        "role": "中介"
+      },
+      {
+        "character": "柳妈",
+        "role": "帮工"
+      },
+      {
+        "character": "柳妈",
+        "role": "善女人"
+      }
+    ],
+    "causes": [
+      {
+        "cause": "祥林嫂被婆婆抓走",
+        "effect": "祥林嫂被卖改嫁贺老六"
+      },
+      {
+        "cause": "祥林嫂被卖改嫁贺老六",
+        "effect": "祥林嫂撞香案"
+      },
+      {
+        "cause": "阿毛被狼吃",
+        "effect": "祥林嫂再到鲁镇做工"
+      },
+      {
+        "cause": "阿毛被狼吃",
+        "effect": "祥林嫂反复讲阿毛故事"
+      },
+      {
+        "cause": "柳妈劝捐门槛",
+        "effect": "祥林嫂捐门槛"
+      },
+      {
+        "cause": "祥林嫂祭祀时被排斥",
+        "effect": "祥林嫂被鲁家辞退"
+      },
+      {
+        "cause": "祥林嫂被鲁家辞退",
+        "effect": "祥林嫂沦为乞丐"
+      },
+      {
+        "cause": "祥林嫂沦为乞丐",
+        "effect": "祥林嫂死亡"
+      }
+    ],
+    "stageEventCounts": [
+      {
+        "stage": "现实线：回乡与重逢",
+        "stageOrder": 1,
+        "eventCount": 4
+      },
+      {
+        "stage": "初到鲁镇",
+        "stageOrder": 2,
+        "eventCount": 1
+      },
+      {
+        "stage": "被劫与改嫁",
+        "stageOrder": 3,
+        "eventCount": 3
+      },
+      {
+        "stage": "丧夫丧子",
+        "stageOrder": 4,
+        "eventCount": 2
+      },
+      {
+        "stage": "再到鲁镇",
+        "stageOrder": 5,
+        "eventCount": 5
+      },
+      {
+        "stage": "被逐与死亡",
+        "stageOrder": 6,
+        "eventCount": 3
+      }
+    ]
+  }
+}

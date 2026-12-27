@@ -1,0 +1,25 @@
+{
+  "title": "祝福",
+  "node_types": [
+    {"label": "Character", "meaning": "人物"},
+    {"label": "Event", "meaning": "事件"},
+    {"label": "Place", "meaning": "地点"},
+    {"label": "Object", "meaning": "物件"},
+    {"label": "Role", "meaning": "身份角色"},
+    {"label": "Stage", "meaning": "叙事阶段"}
+  ],
+  "relationship_types": [
+    {"type": "PARENT_OF", "meaning": "父母 → 子女", "patterns": [["Character", "Character"]]},
+    {"type": "SPOUSE_OF", "meaning": "丈夫 → 妻子", "patterns": [["Character", "Character"]]},
+    {"type": "WORKS_FOR", "meaning": "受雇者 → 雇主", "patterns": [["Character", "Character"]]},
+    {"type": "INTRODUCED_BY", "meaning": "被介绍者 → 介绍人/中人", "patterns": [["Character", "Character"]]},
+    {"type": "FROM_PLACE", "meaning": "人物 → 来自/所属地点", "patterns": [["Character", "Place"]]},
+    {"type": "HAS_ROLE", "meaning": "人物 → 身份角色", "patterns": [["Character", "Role"]]},
+    {"type": "PARTICIPATES_IN", "meaning": "人物 → 参与的事件", "patterns": [["Character", "Event"]]},
+    {"type": "OCCURS_AT", "meaning": "事件 → 发生地点", "patterns": [["Event", "Place"]]},
+    {"type": "INVOLVES_OBJECT", "meaning": "事件 → 涉及物件", "patterns": [["Event", "Object"]]},
+    {"type": "PRECEDES", "meaning": "事件 → 后续事件（时间先后）", "patterns": [["Event", "Event"]]},
+    {"type": "CAUSES", "meaning": "事件 → 结果事件（因果/推动）", "patterns": [["Event", "Event"]]},
+    {"type": "BELONGS_TO", "meaning": "事件 → 叙事阶段", "patterns": [["Event", "Stage"]]}
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "checks": {
+    "base_counts_match_csv": true,
+    "evidence_quotes_match_source": true,
+    "precedes_is_dag": true,
+    "causes_is_dag": true,
+    "before_matches_independent_closure": true,
+    "causes_closure_matches_independent_closure": true,
+    "involved_matches_independent_rule": true,
+    "mother_in_law_matches_independent_rule": true,
+    "father_in_law_matches_independent_rule": true,
+    "visited_matches_independent_join": true,
+    "neo4j_before_matches_json": true,
+    "neo4j_causes_closure_matches_json": true,
+    "neo4j_involved_matches_json": true,
+    "neo4j_mother_in_law_matches_json": true,
+    "neo4j_father_in_law_matches_json": true,
+    "neo4j_visited_matches_json": true,
+    "run_node_counts_match": true,
+    "derived_relationships_have_rule_and_run": true,
+    "no_self_before": true,
+    "no_self_causes_closure": true,
+    "no_self_involved": true
+  },
+  "expectedCounts": {
+    "before": 114,
+    "causes_closure": 12,
+    "involved_in_chain": 23,
+    "mother_in_law": 1,
+    "father_in_law": 0,
+    "visited": 20
+  },
+  "actualCounts": {
+    "before": 114,
+    "causes_closure": 12,
+    "involved_in_chain": 23,
+    "mother_in_law": 1,
+    "father_in_law": 0,
+    "visited": 20
+  },
+  "neo4jDerivedRelationshipCounts": [
+    {
+      "type": "BEFORE",
+      "count": 114,
+      "missingRule": 0,
+      "wrongRun": 0
+    },
+    {
+      "type": "CAUSES_CLOSURE",
+      "count": 12,
+      "missingRule": 0,
+      "wrongRun": 0
+    },
+    {
+      "type": "INVOLVED_IN_CHAIN",
+      "count": 23,
+      "missingRule": 0,
+      "wrongRun": 0
+    },
+    {
+      "type": "MOTHER_IN_LAW",
+      "count": 1,
+      "missingRule": 0,
+      "wrongRun": 0
+    },
+    {
+      "type": "VISITED",
+      "count": 20,
+      "missingRule": 0,
+      "wrongRun": 0
+    }
+  ],
+  "runNode": {
+    "visitedCount": 20,
+    "beforeCount": 114,
+    "causesClosureCount": 12,
+    "fatherInLawCount": 0,
+    "involvedCount": 23,
+    "runId": "homework2-blessing-demo",
+    "iterations": 14,
+    "algorithm": "semi-naive forward chaining",
+    "motherInLawCount": 1
+  }
+}
